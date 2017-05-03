@@ -1,3 +1,5 @@
+原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.2_en.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112813)
+
 ## version 0.2, 2017-04-10
 + Anton Bobrov, Wargaming.net
 + Mikhail Paulyshka, XVM team
