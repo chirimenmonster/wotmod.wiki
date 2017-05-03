@@ -1,5 +1,3 @@
-# World of Tanks: Mod Packages
-
 ## version 0.2, 2017-04-10
 + Anton Bobrov, Wargaming.net
 + Mikhail Paulyshka, XVM team
