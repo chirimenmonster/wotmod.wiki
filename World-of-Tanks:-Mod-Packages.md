@@ -4,9 +4,9 @@
 + Andrey Andruschyshyn, Independent
 + Koreanrandom.com community
 
-License: CC BY-SA 4.0
+License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-## 1. General Information
+# 1. General Information
 A package is a method of arranging modification files. According to the method, all content of a particular
 modification is packed into a single file.
 
@@ -17,7 +17,7 @@ located in the same folders, thus it is rather difficult to find files of a part
 The package method will make arrangement of modification files far less complicated: to install a
 modification, a player simply needs to copy a package to the folder <WoT_game_folder>/mods/<WoT_version>/ , or remove the same file to uninstall the modification.
 
-## 2. Package Structure
+# 2. Package Structure
 A package is a zip-archive without compression with the .wotmod extension.
 
 NOTE: compressed archives are not supported in the current version of World of Tanks, thus set the
@@ -43,7 +43,7 @@ Example of a package structure:
                         /mods
                             /mod_example.pyc
 
-## 3. Installing a Package
+# 3. Installing a Package
 Packages are to be installed in the following folder: <WoT_game_folder>/mods/<WoT_version> . They can either
 be copied manually, or installed via a special installer file that contains a particular modification or a pack of
 modifications.
@@ -60,7 +60,7 @@ groups:
                 DamagePanel_2.8.wotmod
                 DamagePanel_2.8_patch1.wotmod
 
-## 4. Recommendations on Naming Packages
+# 4. Recommendations on Naming Packages
 We recommend the following scheme of naming a package (hereinafter package_id ):
 
     package_id = author_id.mod_id
@@ -88,7 +88,7 @@ Examples:
     com.example.coolmod_0.1.wotmod
     noname.supermod_0.2.8.wotmod
 
-## 5. Metadata File meta.xml
+# 5. Metadata File meta.xml
 The meta.xml optional file contains special fields for describing a modification.
 
 Example:
@@ -106,8 +106,8 @@ Example:
 
 Values specified in these fields will subsequently be used in the modification management system.
 
-## 6. Loading Packages
-### 6.1 Order of Loading
+# 6. Loading Packages
+## 6.1 Order of Loading
 All packages located in the <WoT_game_folder>/mods/<WoT_version>/ folder are sorted by the <id> node
 value specified in the meta.xml file and are loaded according to this order. If the meta.xml file is missing,
 the file name will be used as the package identifier.
@@ -122,7 +122,7 @@ loaded first. The rest of the packages are loaded in alphabetical order.
 
 NOTE: currently, it is rather difficult to use the load_orders.xml file (view section 9.4).
 
-### 6.2 Using Packages Together with the res_mods Folder
+## 6.2 Using Packages Together with the res_mods Folder
 From the point of the game client, the virtual system root is formed of:
 
 + /res_mods/<WoT_version>
@@ -134,7 +134,7 @@ Other locations specified in the <WoT_game_folder>/paths.xml file
 These paths are listed descending by priority. I.e., files located in the /res_mods/<WoT_version>/ folder have
 higher priority regardless of the load_order.xml file.
 
-### 6.3 Resolving Conflicts that Occur upon Loading
+## 6.3 Resolving Conflicts that Occur upon Loading
 Generally, the package method does allow a situation, when identical files are located within different
 packages in the res/ folder. Such situations are considered to be conflicts.
 
@@ -155,7 +155,7 @@ different versions or parts of one modification. Conflicts between such elements
 If different packages contain files with identical names, and the conflicts they cause are resolved with the
 load_order.xml or meta.xml files, the file from the most recently added package has a higher priority.
 
-### 6.4 Executing Python Code
+## 6.4 Executing Python Code
 After adding all packages and resolving conflicts, all .pyc files with names starting from mod_ located the
 /scripts/client/gui/mods/ folder are executed in alphabetical order.
 
@@ -163,8 +163,8 @@ Within a package, this file should be located here:
 
     <author_id>.<mod_id>_<version>.wotmod/res/scripts/client/gui/mods/mod_<anything>.pyc
 
-## 7. Recommended Paths for Modification Files
-### 7.1 Configuration Files
+# 7. Recommended Paths for Modification Files
+## 7.1 Configuration Files
 Modification configuration files are recommended to be located here:
 
     <WoT_game_foler>/mods/configs/<author_id>.<mod_id>/
@@ -172,7 +172,7 @@ Modification configuration files are recommended to be located here:
 Where:
 + author_id и mod_id - identifiers described in section 4 of this document.
 
-### 7.2 Log Files
+## 7.2 Log Files
 Apart from the python.log standard file, it is recommended to use the following path:
 
     <WoT_game_folder>/mods/logs/<author_id>.<mod_id>/
@@ -180,7 +180,7 @@ Apart from the python.log standard file, it is recommended to use the following 
 Where:
 + author_id и mod_id - identifiers described in section 4 of this document.
 
-### 7.3 Temporary Files
+## 7.3 Temporary Files
 Temporary files are recommended to be located here:
 
     <temp>/world_of_tanks/<author_id>.<mod_id>/
@@ -189,7 +189,7 @@ Where:
 + temp - path to a folder containing temporary files for a current user in the OS;
 + author_id и mod_id - identifiers described in section 4 of this document.
 
-### 7.4 Other Modification Files
+## 7.4 Other Modification Files
 Use the following path to store content that should be accessible in the game client:
 
     <package_name>.wotmod/res/mods/<author_id>.<mod_id>/
@@ -197,11 +197,11 @@ Use the following path to store content that should be accessible in the game cl
 Where:
 + author_id и mod_id - identifiers described in section 4 of this document.
 
-## 8. Working with Files within Packages
+# 8. Working with Files within Packages
 Use the ResMgr module for working with files within packages.
 
-### 8.1 Standard Operations
-#### 8.1.1 Reading a File from a Package
+## 8.1 Standard Operations
+### 8.1.1 Reading a File from a Package
 
     #import
     import ResMgr
@@ -219,7 +219,7 @@ Use the ResMgr module for working with files within packages.
     #example
     myscript = read_file('scripts/client/gui/mods/mod_mycoolmod.pyc')
 
-#### 8.1.2 Obtaining a List of Elements in a Folder
+### 8.1.2 Obtaining a List of Elements in a Folder
 
     #import
     import ResMgr
@@ -237,7 +237,7 @@ Use the ResMgr module for working with files within packages.
     #example
     content = list_directory('scripts/client/gui/mods/')
 
-#### 8.1.3 Copying a File from a Package to a Folder
+### 8.1.3 Copying a File from a Package to a Folder
 
     #import
     import os
@@ -256,9 +256,9 @@ Use the ResMgr module for working with files within packages.
     #example
     file_copy('scripts/client/gui/mods/mod_my.pyc','res_mods/0.9.17.1/scripts/client/gui/mods/mod_my.pyc')
 
-## 9. Known Issues
-### 9.1 Case-Sensitive File Names
-#### Issue Description
+# 9. Known Issues
+## 9.1 Case-Sensitive File Names
+### Issue Description
 Currently, when adding files to the virtual file system:
 
 + files from packages are added in the lower-case
@@ -267,39 +267,41 @@ Currently, when adding files to the virtual file system:
 As a result, if a file is located both in a package and in the res_mods folder, and the file name contains at
 least one upper-case letter, the file may load twice.
 
-#### Temporary Solution
+### Temporary Solution
 Use only lower-case letters for names of files and folders located in the <WoT_game_folder >/res_mods
 folder.
 
-### 9.2 Working with the GNU Gettext Files
-#### Issue Description
+## 9.2 Working with the GNU Gettext Files
+### Issue Description
 Currently it is impossible to assign the .mo files in a package instead of the .mo files located in the
 <WoT_game_folder>/res/text/LC_MESSAGES/ folder.
 
-#### Temporary Solution
+### Temporary Solution
 Use net.openwg.vfsgettext as a temporary solution:
 http://openwg.net/download/vfsgettext/net.openwg.vfsgettext_1.0.0.wotmod
 
-### 9.3 Executing the .py Files
-#### Issue Description
+## 9.3 Executing the .py Files
+### Issue Description
 Currently, the .py files located in a package cannot be executed.
 
-#### Temporary Solution
+### Temporary Solution
 Add the compiled into byte code .pyc files to a package, in addition to the .py files.
 
-### 9.4 Changing the Order of Loading Packages
-#### Issue Description
+## 9.4 Changing the Order of Loading Packages
+### Issue Description
 Currently, it is impossible to change the order of loading packages using the load_order.xml file.
-#### Temporary Solution
+
+### Temporary Solution
 There is no temporary solution to the issue. The issue is going to be resolved soon.
 
-## Attachment А. Change-list
-### v 0.2 (2017-04-10)
+# Attachment А. Change-list
+## v 0.2 (2017-04-10)
 + reworked design: new layout, separation into articles
 + reworked description of the package naming scheme
 + reworked description of the package loading order
 + added recommendations concerning the locations of logs and configuration files
 + added examples of the source code for working with files within packages
 + added description of currently known issues
-### v 0.1 (2017-01-13)
+
+## v 0.1 (2017-01-13)
 + First versio
