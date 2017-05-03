@@ -8,23 +8,38 @@
 
 License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-# 1. General Information
+# 1. General Information 概要
 A package is a method of arranging modification files. According to the method, all content of a particular
 modification is packed into a single file.
+
+パッケージ形式とは、mod ファイルを整理する方法です。
+この形式により特定の mod が1つのファイルにまとめられます。
 
 In case of using the old file distribution scheme, modifications are installed into the following folder
 `<WoT_game_folder>/res_mods/<WoT_version>/`. According to this scheme, files of different modifications are
 located in the same folders, thus it is rather difficult to find files of a particular modification.
 
+古い配布形式では、 mod はフォルダ `<WoT_game_folder>/res_mods/<WoT_version>/` にインストールされます。
+この形式だと異なる mod のファイルが同じフォルダにあるので、特定の mod ファイルを見つけるのが難しくなります。
+
 The package method will make arrangement of modification files far less complicated: to install a
 modification, a player simply needs to copy a package to the folder `<WoT_game_folder>/mods/<WoT_version>/`,
 or remove the same file to uninstall the modification.
 
-# 2. Package Structure
+パッケージ形式では、mod ファイルの配置がずっと単純になります。
+mod をインストールするには、フォルダ `<WoT_game_folder> / mods / <WoT_version> /` にパッケージをコピーするだけですみます。
+また、mod をアンインストールするには、同じファイルを削除します。
+
+# 2. Package Structure パッケージの構成
 A package is a **zip**-archive without compression with the `.wotmod` extension.
+
+パッケージは拡張子が `.wotmod` の非圧縮 **zip** ファイルです。
 
 **NOTE:** compressed archives are not supported in the current version of World of Tanks, thus set the
 compression level to “without compression” when creating archives.
+
+**注:** 圧縮されたアーカイブは、現在のバージョンの World of Tanks ではサポートされていません。
+したがって、アーカイブを作成する際に圧縮レベルを「圧縮なし」に設定してください。
 
 A package contains the following:
 + required: the `/res/` folder. A modification content is located in this folder, i.e., the very files that used
@@ -34,7 +49,17 @@ to be installed in the following folder: `<WoT_game_folder>/res_mods/<WoT_versio
 + optional: any other content that a modification developer might need: link to the modification web
 page, documents, change list, etc.
 
+パッケージには以下の内容が含まれます:
++ 必須: フォルダ `/res/`。mod の中身がこのフォルダに置かれます。
+フォルダ `<WoT_game_folder>/res_mods/<WoT_version>` にインストールされるファイルが該当します。
++ 省略可: ファイル `meta.xml` (**5節** を参照)
++ 省略可: ファイル `LICENSE`。ライセンス条件です。
++ 省略可: mod 開発者が必要と判断したその他のファイル。webページへのリンクや説明書、変更記録など。
+
 Example of a package structure:
+
+パッケージの構成例:
+
     /package.wotmod
         /meta.xml
         /README.md
@@ -46,13 +71,19 @@ Example of a package structure:
                         /mods
                             /mod_example.pyc
 
-# 3. Installing a Package
+# 3. Installing a Package パッケージのインストール
 Packages are to be installed in the following folder: `<WoT_game_folder>/mods/<WoT_version>`. They can either
 be copied manually, or installed via a special installer file that contains a particular modification or a pack of
 modifications.
 
+パッケージはフォルダ `<WoT_game_folder>/mods/<WoT_version>` にインストールされます。
+手動でコピーするか、もしくは mod または mod パックのインストーラによりインストールすることが可能です。
+
 If required, packages can be split into sub-folders, which allows developers to arrange files in particular
 groups:
+
+必要に応じて、パッケージをサブフォルダに分割することができます。
+これにより、開発者はグループ別にファイルを整理できます
 
     mods/
         0.9.17.1/
@@ -63,8 +94,10 @@ groups:
                 DamagePanel_2.8.wotmod
                 DamagePanel_2.8_patch1.wotmod
 
-# 4. Recommendations on Naming Packages
+# 4. Recommendations on Naming Packages パッケージの命名に関する推奨事項
 We recommend the following scheme of naming a package (hereinafter `package_id` ):
+
+パッケージの名称 (以下 `package_id`) は次の形式が推奨されます。
 
     package_id = author_id.mod_id
 
@@ -74,56 +107,94 @@ developer’s nickname ( `noname` )
 + `mod_id` : a modification identifier. It is selected at developer’s discretion.
 This name is used in the `meta.xml` file (view **section 5**) and as a part of the package file name.
 
+ここで:
++ `author_id`: 開発者の識別子。開発者のwebサイト (`com.example`) や開発者のニックネーム (`noname`) が可能です。
++ `mod_id`: modの識別子。開発者が任意に選択します。
+この名称は `meta.xml` ファイル (**5節** 参照) の内部や、パッケージのファイル名の一部として使用されます。
+
 Example of package names:
+
+パッケージ名称の例:
 
     com.example.coolmod
     noname.supermod
 
 A file name is formed in the following way:
 
+ファイル名は以下のような形式となります:
+
     <author_id>.<mod_id>_<mod_version>.wotmod
 
 Where:
 + `mod_version` : modification version, set by the modification developer in `meta.xml` (view **section 5**).
 
+ここで:
++ `mod_version`: mod のバージョン。`meta.xml` 内で開発者によって設定される (**5節** 参照)。
+
 Examples:
+
+例:
 
     com.example.coolmod_0.1.wotmod
     noname.supermod_0.2.8.wotmod
 
-# 5. Metadata File meta.xml
+# 5. Metadata File `meta.xml` メタデータファイル `meta.xml`
 The `meta.xml` optional file contains special fields for describing a modification.
 
+省略可のファイル `meta.xml` には mod に関する情報が特定のフィールドとして含まれます。
+
 Example:
+
+例:
 
     <root>
         <!‐‐ Techical MOD ID ‐‐>
         <id>noname.crosshair</id>
+
         <!‐‐ Package version ‐‐>
         <version>0.2.8</version>
+
         <!‐‐ Human readable name ‐‐>
         <name>Crosshair</name>
+
         <!‐‐ Human readable description ‐‐>
         <description>New cool Crosshair with feature1.....N</description>
     </root>
 
 Values specified in these fields will subsequently be used in the modification management system.
 
-# 6. Loading Packages
-## 6.1 Order of Loading
+これらのフィールドに指定された値は、mod 管理システムで使用されることになります。
+
+# 6. Loading Packages パッケージの読み込み
+## 6.1 Order of Loading 読み込み順序
 All packages located in the `<WoT_game_folder>/mods/<WoT_version>/` folder are sorted by the `<id>` node
 value specified in the `meta.xml` file and are loaded according to this order. If the `meta.xml` file is missing,
 the file name will be used as the package identifier.
 
+フォルダ `<WoT_game_folder>/mods/<WoT_version>/` にあるすべてのパッケージは、
+ファイル `meta.xml` で指定されたノード `<id>` の値によってソートされ、この順序に従ってロードされます。
+ファイル `meta.xml` がない場合はパッケージIDとしてファイル名が使用されます。
+
 The `load_order.xml` file can be used for changing the order of loading. It should be located in the
 abovementioned folder.
 
+ファイル `load_order.xml` は、読み込み順序を変更するために使用できます。
+前述のフォルダに配置する必要があります。
+
 If all packages are specified in the `load_order.xml` file, they are loaded according to the order set in the file.
+
+すべてのパッケージがファイル `load_order.xml` で指定されている場合、それらはファイル内で設定された順序に従って読み込まれます。
 
 If some packages are not specified in the `load_order.xml` file, packages specified in `load_order.xml` are
 loaded first. The rest of the packages are loaded in alphabetical order.
 
+いくつかのパッケージがファイル `load_order.xml` で指定されていない場合、
+`load_order.xml` で指定されたパッケージが最初に読み込まれます。
+残りのパッケージはアルファベット順に読み込まれます。
+
 **NOTE:** currently, it is rather difficult to use the `load_orders.xml` file (view **section 9.4**).
+
+**注:** 現在のところ、ファイル `load_orders.xml` の利用はかなり難しいものとなります (**9.4節** 参照)。
 
 ## 6.2 Using Packages Together with the `res_mods` Folder
 From the point of the game client, the virtual system root is formed of:
