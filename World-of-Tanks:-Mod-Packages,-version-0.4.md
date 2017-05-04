@@ -1,6 +1,6 @@
-原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.3.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112892)
+原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.4.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112949)
 
-## version 0.3, 2017-05-03
+## version 0.4, 2017-05-04
 
 + Anton Bobrov, Wargaming.net
 + Mikhail Paulyshka, XVM team
@@ -133,7 +133,7 @@ mod をインストールするには、フォルダ `<WoT_game_folder>/mods/<Wo
 ## 6.1 読み込み順序
 
 フォルダ `<WoT_game_folder>/mods/<WoT_version>/` にあるすべてのパッケージは、
-ファイル `meta.xml` で指定されたノード `<id>` の値によってソートされ、この順序に従ってロードされます。
+ファイル `meta.xml` で指定されたノード `<id>` と `<version>` の値によってソートされ、この順序に従ってロードされます。
 ファイル `meta.xml` がない場合はパッケージIDとしてファイル名が使用されます。
 
 ファイル `load_order.xml` は、読み込み順序を変更するために使用できます。
@@ -162,19 +162,39 @@ mod をインストールするには、フォルダ `<WoT_game_folder>/mods/<Wo
 
 ## 6.3 読み込み時に発生する競合の解決
 
-通常、パッケージ形式では、異なるパッケージのフォルダ `res/` に同名のファイルが存在する状況がありえます。
+通常、パッケージシステムは、異なるパッケージのフォルダ `res/` に同名のファイルが存在する状況を許可していません。
 このような状況は競合とみなされます。
 
 競合が検出された場合、競合するパッケージは完全に処理から除外されます。
 そのようにして、対応する通知がユーザに表示されます。
 
-言い換えると、`a.wotmod` と `b.wotmod` の両方のパッケージにファイル `res/scripts/entities.xml` が含まれている場合、
+例えば、`a.wotmod` と `b.wotmod` の両方のパッケージにファイル `res/scripts/entities.xml` が含まれている場合、
 `a.wotmod` パッケージは正常に読み込まれますが、 `b.wotmod` は競合を引き起こし、読み込まれません。
 
 競合の制御は次のように行われます:
 
-1. ファイル `load_order.xml`。このファイルで指定されたパッケージは競合とみなされません。同名ファイルをチェックせずに読み込まれます。
-2. `meta.xml` のノード `<id>`  の値。同一の `<id>` を持つパッケージは、1つの mod の異なるバージョンまたは一部と見なされます。
+### 1. ファイル `load_order.xml`
+
+ファイル `load_order.xml` はフォルダ `<WoT_game_folder>/mods/<WoT_version>/` に置かれなければなりません。
+以下のような形式になります:
+
+```xml
+<root>
+    <Collection>
+        <pkg>package_name_1.wotmod</pkg>
+        <pkg>package_name_2.wotmod</pkg>
+        <!‐‐ ... ‐‐>
+        <pkg>package_name_N.wotmod</pkg>
+    </Collection>
+</root>
+```
+
+このファイルに列挙されたパッケージは競合とみなされず、ファイル名の衝突解析をせずに読み込まれます。
+優先順位は最後に指定されたパッケージからになります。
+
+### 2. `meta.xml` のノード `<id>` と `<version>` の値
+
+同一の `<id>` を持つパッケージは、1つの mod の異なるバージョンまたは一部と見なされます。
 これらの要素間の競合は考慮されません。これらのパッケージはバージョン番号の増加順にダウンロードされます。
 
 ファイルのバージョンは ASCII コード表に従って文字単位で比較されます。
@@ -362,7 +382,12 @@ http://openwg.net/download/vfsgettext/net.openwg.vfsgettext_1.0.0.wotmod
 
 # 付録 A. 変更リスト
 
+## V 0.4 (2017-05-04)
+
++ ファイル `load_order.xml` によるパッケージ間の競合解決の説明 
+
 ## v 0.3 (2017-05-03)
+
 + ファイル形式 .wotmod の制限に関する情報を追加
 + IDが同じパッケージでの競合解決アルゴリズムの説明を追加
 
