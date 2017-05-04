@@ -102,19 +102,21 @@ mod をインストールするには、フォルダ `<WoT_game_folder>/mods/<Wo
 
 例:
 
-    <root>
-        <!‐‐ Techical MOD ID ‐‐>
-        <id>noname.crosshair</id>
+```xml
+<root>
+    <!‐‐ Techical MOD ID ‐‐>
+    <id>noname.crosshair</id>
 
-        <!‐‐ Package version ‐‐>
-        <version>0.2.8</version>
+    <!‐‐ Package version ‐‐>
+    <version>0.2.8</version>
 
-        <!‐‐ Human readable name ‐‐>
-        <name>Crosshair</name>
+    <!‐‐ Human readable name ‐‐>
+    <name>Crosshair</name>
 
-        <!‐‐ Human readable description ‐‐>
-        <description>New cool Crosshair with feature1.....N</description>
-    </root>
+    <!‐‐ Human readable description ‐‐>
+    <description>New cool Crosshair with feature1.....N</description>
+</root>
+```
 
 これらのフィールドに指定された値は、mod 管理システムで使用されることになります。
 
@@ -230,61 +232,67 @@ mod の設定ファイルは次の場所が推奨されます:
 
 ### 8.1.1 パッケージからのファイルの読み込み
 
-    #import
-    import ResMgr
-    
-    #function
-    def read_file(vfs_path, read_as_binary=True):
-        vfs_file = ResMgr.openSection(vfs_path)
-        if vfs_file is not None and ResMgr.isFile(vfs_path):
-            if read_as_binary:
-                return str(vfs_file.asBinary)
-            else:
-                return str(vfs_file.asString)
-        return None
-    
-    #example
-    myscript = read_file('scripts/client/gui/mods/mod_mycoolmod.pyc')
+```python
+#import
+import ResMgr
+
+#function
+def read_file(vfs_path, read_as_binary=True):
+    vfs_file = ResMgr.openSection(vfs_path)
+    if vfs_file is not None and ResMgr.isFile(vfs_path):
+        if read_as_binary:
+            return str(vfs_file.asBinary)
+        else:
+            return str(vfs_file.asString)
+    return None
+
+#example
+myscript = read_file('scripts/client/gui/mods/mod_mycoolmod.pyc')
+```
 
 ### 8.1.2 フォルダ内の要素のリストを取得
 
-    #import
-    import ResMgr
-    
-    #function
-    def list_directory(vfs_directory):
-        result = []
-        folder = ResMgr.openSection(vfs_directory)
-        
-        if folder is not None and ResMgr.isDir(vfs_directory):
-            for name in folder.keys():
-                if name not in result:
-                    result.append(name)
-        
-        return sorted(result)
-    
-    #example
-    content = list_directory('scripts/client/gui/mods/')
+```python
+#import
+import ResMgr
+
+#function
+def list_directory(vfs_directory):
+    result = []
+    folder = ResMgr.openSection(vfs_directory)
+
+    if folder is not None and ResMgr.isDir(vfs_directory):
+        for name in folder.keys():
+            if name not in result:
+                result.append(name)
+
+    return sorted(result)
+
+#example
+content = list_directory('scripts/client/gui/mods/')
+```
 
 ### 8.1.3 パッケージからフォルダへのファイルのコピー
 
-    #import
-    import os
-    import ResMgr
-    
-    #function
-    def file_copy(vfs_from, realfs_to)
-        realfs_directory = os.path.dirname(realfs_to)
-        if not os.path.exists(realfs_directory):
-            os.makedirs(realfs_directory)
-        
-        vfs_data = file_read(vfs_from) #view 8.1.1
-        if vfs_data:
-            with open(realfs_to, 'wb') as realfs_file:
-                realfs_file.write(vfs_data)
-    
-    #example
-    file_copy('scripts/client/gui/mods/mod_my.pyc','res_mods/0.9.17.1/scripts/client/gui/mods/mod_my.pyc')
+```python
+#import
+import os
+import ResMgr
+
+#function
+def file_copy(vfs_from, realfs_to)
+    realfs_directory = os.path.dirname(realfs_to)
+    if not os.path.exists(realfs_directory):
+        os.makedirs(realfs_directory)
+
+    vfs_data = file_read(vfs_from) #view 8.1.1
+    if vfs_data:
+        with open(realfs_to, 'wb') as realfs_file:
+            realfs_file.write(vfs_data)
+
+#example
+file_copy('scripts/client/gui/mods/mod_my.pyc','res_mods/0.9.17.1/scripts/client/gui/mods/mod_my.pyc')
+```
 
 # 9. 既知の問題点
 
