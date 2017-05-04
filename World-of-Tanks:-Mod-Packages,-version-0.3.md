@@ -1,17 +1,5 @@
 原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.3.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112892)
 
-編集中:
-+ 1: 完了
-+ 2: 完了
-+ 3: 変更なし
-+ 4: 変更なし
-+ 5: 完了
-+ 6: 完了
-+ 7: 変更なし
-+ 8: 変更なし
-+ 9: 変更なし
-+ 付録A: 完了
-
 ## version 0.3, 2017-05-03
 
 + Anton Bobrov, Wargaming.net
