@@ -323,11 +323,13 @@ Where:
 ここで:
 + `author_id` と `mod_id` - 本文書の **4節** で説明した識別子
 
-# 8. Working with Files within Packages
+# 8. Working with Files within Packages パッケージ内のファイルの操作
 Use the `ResMgr` module for working with files within packages.
 
-## 8.1 Standard Operations
-### 8.1.1 Reading a File from a Package
+パッケージ内のファイルを操作するにはモジュール `ResMgr` を使います。
+
+## 8.1 Standard Operations 標準的な操作
+### 8.1.1 Reading a File from a Package パッケージからのファイルの読み込み
 
     #import
     import ResMgr
@@ -345,7 +347,7 @@ Use the `ResMgr` module for working with files within packages.
     #example
     myscript = read_file('scripts/client/gui/mods/mod_mycoolmod.pyc')
 
-### 8.1.2 Obtaining a List of Elements in a Folder
+### 8.1.2 Obtaining a List of Elements in a Folder フォルダ内の要素のリストを取得
 
     #import
     import ResMgr
@@ -354,16 +356,18 @@ Use the `ResMgr` module for working with files within packages.
     def list_directory(vfs_directory):
         result = []
         folder = ResMgr.openSection(vfs_directory)
+        
         if folder is not None and ResMgr.isDir(vfs_directory):
             for name in folder.keys():
                 if name not in result:
                     result.append(name)
+        
         return sorted(result)
     
     #example
     content = list_directory('scripts/client/gui/mods/')
 
-### 8.1.3 Copying a File from a Package to a Folder
+### 8.1.3 Copying a File from a Package to a Folder パッケージからフォルダへのファイルのコピー
 
     #import
     import os
@@ -374,6 +378,7 @@ Use the `ResMgr` module for working with files within packages.
         realfs_directory = os.path.dirname(realfs_to)
         if not os.path.exists(realfs_directory):
             os.makedirs(realfs_directory)
+        
         vfs_data = file_read(vfs_from) #view 8.1.1
         if vfs_data:
             with open(realfs_to, 'wb') as realfs_file:
@@ -382,45 +387,67 @@ Use the `ResMgr` module for working with files within packages.
     #example
     file_copy('scripts/client/gui/mods/mod_my.pyc','res_mods/0.9.17.1/scripts/client/gui/mods/mod_my.pyc')
 
-# 9. Known Issues
-## 9.1 Case-Sensitive File Names
-### Issue Description
+# 9. Known Issues 既知の問題点
+## 9.1 Case-Sensitive File Names 大文字と小文字が区別されるファイル名
+### Issue Description 問題の説明
 Currently, when adding files to the virtual file system:
-
 + files from packages are added in the lower-case
 + files from the `<WoT_game_folder>/res_mods/` folder are added as they are
+
+現在、仮想ファイルシステムにファイルを追加する場合：
++ パッケージからのファイルは小文字で追加されます
++ フォルダ `<WoT_game_folder>/res_mods/` のファイルはそのまま追加されます
 
 As a result, if a file is located both in a package and in the `res_mods` folder, and the file name contains at
 least one upper-case letter, the file may load twice.
 
-### Temporary Solution
+その結果、ファイルがパッケージと `res_mods`フォルダの両方にあり、ファイル名に少なくとも1つの大文字が含まれていると、
+ファイルが2回読み込まれることがあります。
+
+### Temporary Solution 一時的な解決策
 Use only lower-case letters for names of files and folders located in the `<WoT_game_folder>/res_mods`
 folder.
 
-## 9.2 Working with the GNU Gettext Files
-### Issue Description
+`<WoT_game_folder>/res_mods` フォルダのファイルとフォルダの名前には小文字のみを使用してください。
+
+## 9.2 Working with the GNU Gettext Files GNU Gettextファイルの操作
+### Issue Description 問題の説明
 Currently it is impossible to assign the `.mo` files in a package instead of the `.mo` files located in the
 `<WoT_game_folder>/res/text/LC_MESSAGES/` folder.
 
-### Temporary Solution
+現在、 `<WoT_game_folder>/res/text/LC_MESSAGES/` フォルダにある `.mo` ファイルの代わりに
+`.mo` ファイルをパッケージに割り当てることはできません。
+
+### Temporary Solution 一時的な解決策
 Use net.openwg.vfsgettext as a temporary solution:
 http://openwg.net/download/vfsgettext/net.openwg.vfsgettext_1.0.0.wotmod
 
-## 9.3 Executing the `.py` Files
-### Issue Description
+一時的な解決策としてnet.openwg.vfsgettextを使用します:
+http://openwg.net/download/vfsgettext/net.openwg.vfsgettext_1.0.0.wotmod
+
+## 9.3 Executing the `.py` Files / `.py` ファイルの実行
+### Issue Description 問題の説明
 Currently, the `.py` files located in a package cannot be executed.
 
-### Temporary Solution
+現在、パッケージにある `.py` ファイルは実行できません。
+
+### Temporary Solution 一時的な解決策
 Add the compiled into byte code `.pyc` files to a package, in addition to the `.py` files.
 
-## 9.4 Changing the Order of Loading Packages
-### Issue Description
+コンパイルされたバイトコード `.pyc` ファイルを `.py` ファイルに加えてパッケージに追加します。
+
+## 9.4 Changing the Order of Loading Packages パッケージの読み込み順序の変更
+### Issue Description 問題の説明
 Currently, it is impossible to change the order of loading packages using the `load_order.xml` file.
 
-### Temporary Solution
+現在、ファイル `load_order.xml` を使用してパッケージの読み込み順序を変更することはできません。
+
+### Temporary Solution 一時的な解決策
 There is no temporary solution to the issue. The issue is going to be resolved soon.
 
-# Attachment А. Change-list
+この問題に対する一時的な解決策はありません。 問題はまもなく解決される予定です。
+
+# Attachment А. Change-list 付録 A. 変更リスト
 ## v 0.2 (2017-04-10)
 + reworked design: new layout, separation into articles
 + reworked description of the package naming scheme
