@@ -196,28 +196,46 @@ loaded first. The rest of the packages are loaded in alphabetical order.
 
 **注:** 現在のところ、ファイル `load_orders.xml` の利用はかなり難しいものとなります (**9.4節** 参照)。
 
-## 6.2 Using Packages Together with the `res_mods` Folder
+## 6.2 Using Packages Together with the `res_mods` Folder フォルダ `res_mods` とパッケージの併用
 From the point of the game client, the virtual system root is formed of:
-
 + `/res_mods/<WoT_version>`
 + `/mods/<WoT_version>/<package_name>.wotmod/res/`
 + `/res/packages/*.pkg/`
 + `/res/`
 + Other locations specified in the `<WoT_game_folder>/paths.xml` file
 
+ゲームクライアント側から見た場合、仮想システムルートは次のように構成されています:
++ `/res_mods/<WoT_version>`
++ `/mods/<WoT_version>/<package_name>.wotmod/res/`
++ `/res/packages/*.pkg/`
++ `/res/`
++ ファイル `<WoT_game_folder>/paths.xml` で指定されたその他の場所
+
 These paths are listed descending by priority. I.e., files located in the `/res_mods/<WoT_version>/` folder have
 higher priority regardless of the `load_order.xml` file.
 
-## 6.3 Resolving Conflicts that Occur upon Loading
+これらのパスは、優先度の高い順にリストされます。
+つまり、フォルダ `/res_mods/<WoT_version>/` にあるファイルは、ファイル `load_order.xml` に関係なく、より高い優先度を持ちます。
+
+## 6.3 Resolving Conflicts that Occur upon Loading 読み込み時に発生する競合の解決
 Generally, the package method does allow a situation, when identical files are located within different
 packages in the `res/` folder. Such situations are considered to be conflicts.
+
+通常、パッケージ形式では、異なるパッケージのフォルダ `res/` に同名のファイルが存在する状況がありえます。
+このような状況は競合とみなされます。
 
 If a conflict is detected, the conflicted package is entirely excluded from processing. In such a manner, a
 corresponding notification is displayed to the user.
 
+競合が検出された場合、競合するパッケージは完全に処理から除外されます。
+そのようにして、対応する通知がユーザに表示されます。
+
 In other words, if both packages `a.wotmod` and `b.wotmod` contain the `res/scripts/entities.xml` file, the
 `a.wotmod` package will be loaded successfully, while the `b.wotmod` will cause a conflict and thus will not be
 loaded.
+
+言い換えると、`a.wotmod` と `b.wotmod` の両方のパッケージにファイル `res/scripts/entities.xml` が含まれている場合、
+`a.wotmod` パッケージは正常に読み込まれますが、 `b.wotmod` は競合を引き起こし、読み込まれません。
 
 Use the following to handle conflicts:
 
@@ -226,36 +244,61 @@ without checking for identical names.
 2. The `<id>` node value from `meta.xml` . Packages that have identical `<id>` values, are regarded as
 different versions or parts of one modification. Conflicts between such elements are not considered.
 
+競合の制御は次のように行います:
+1. ファイル `load_order.xml`。このファイルで指定されたパッケージは競合とみなされません。同名ファイルをチェックせずに読み込まれます。
+2. `meta.xml` のノード `<id>`  の値。同一の `<id>` を持つパッケージは、1つの mod の異なるバージョンまたは一部と見なされます。
+これらの要素間の競合は考慮されません。
+
 If different packages contain files with identical names, and the conflicts they cause are resolved with the
 `load_order.xml` or `meta.xml` files, the file from the most recently added package has a higher priority.
 
-## 6.4 Executing Python Code
+異なるパッケージに同名のファイルが含まれていて、それらの競合が `load_order.xml` または `meta.xml` ファイルで解決された場合、
+最近追加されたパッケージに含まれるファイルの方が優先度が高くなります。
+
+## 6.4 Executing Python Code / Python コードの実行
 After adding all packages and resolving conflicts, all .pyc files with names starting from `mod_` located the
 `/scripts/client/gui/mods/` folder are executed in alphabetical order.
 
+すべてのパッケージを追加して競合を解決した後、フォルダ `/scripts/client/gui/mods/` 内の
+ファイル名の先頭が `mod_` であるすべての `.pyc` ファイルがアルファベット順に実行されます。
+
 Within a package, this file should be located here:
+
+パッケージ内では、このファイルは次の場所にあります:
 
     <author_id>.<mod_id>_<version>.wotmod/res/scripts/client/gui/mods/mod_<anything>.pyc
 
-# 7. Recommended Paths for Modification Files
-## 7.1 Configuration Files
+# 7. Recommended Paths for Modification Files / mod ファイルの推奨パス
+## 7.1 Configuration Files 設定ファイル
 Modification configuration files are recommended to be located here:
+
+mod の設定ファイルは次の場所が推奨されます:
 
     <WoT_game_foler>/mods/configs/<author_id>.<mod_id>/
 
 Where:
 + `author_id` и `mod_id` - identifiers described in **section 4** of this document.
 
-## 7.2 Log Files
+ここで:
++ `author_id` と `mod_id` - 本文書の **4節** で説明した識別子
+
+## 7.2 Log Files ログファイル
 Apart from the `python.log` standard file, it is recommended to use the following path:
+
+標準ファイルの `python.log` とは別に、以下のパスの仕様が推奨されます:
 
     <WoT_game_folder>/mods/logs/<author_id>.<mod_id>/
 
 Where:
 + `author_id` и `mod_id` - identifiers described in **section** 4 of this document.
 
-## 7.3 Temporary Files
+ここで:
++ `author_id` と `mod_id` - 本文書の **4節** で説明した識別子
+
+## 7.3 Temporary Files 一時ファイル
 Temporary files are recommended to be located here:
+
+一時ファイルの置き場は以下が推奨されます:
 
     <temp>/world_of_tanks/<author_id>.<mod_id>/
 
@@ -263,13 +306,22 @@ Where:
 + `temp` - path to a folder containing temporary files for a current user in the OS;
 + `author_id` и `mod_id` - identifiers described in **section 4** of this document.
 
-## 7.4 Other Modification Files
+ここで:
++ `temp` - OS の現在のユーザに対応する一時ファイル用フォルダのパス
++ `author_id` と `mod_id` - 本文書の **4節** で説明した識別子
+
+## 7.4 Other Modification Files その他の mod ファイル
 Use the following path to store content that should be accessible in the game client:
+
+ゲームクライアントでアクセス可能なコンテンツを格納するには、次のパスを使用します:
 
     <package_name>.wotmod/res/mods/<author_id>.<mod_id>/
 
 Where:
 + `author_id` и `mod_id` - identifiers described in **section 4** of this document.
+
+ここで:
++ `author_id` と `mod_id` - 本文書の **4節** で説明した識別子
 
 # 8. Working with Files within Packages
 Use the `ResMgr` module for working with files within packages.
