@@ -1,0 +1,1 @@
+このページは [packages_doc_0.4_ja](packages_doc_0.4_ja) へ移動しました。
