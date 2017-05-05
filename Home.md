@@ -12,3 +12,4 @@ wotmod の仕様に関する公式のアナウンスやそれにまつわる議�
 ### 過去のバージョン
 + [ver. 0.3](packages_doc_0.3_ja) (原文: [packages_doc_0.3.pdf](docs/packages_doc_0.3.pdf))
 + [ver. 0.2](packages_doc_0.2_ja) (原文: [packages_doc_0.2.pdf](docs/packages_doc_0.2.pdf), [packages_doc_0.2_en.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112813))
++ [ver. 0.1](https://mtm-gaming.org/wiki/%E5%88%A9%E7%94%A8%E8%80%85:Chirimen/Mod/wotmod) (原文: [mod_packages_v0.1.pdf](docs/mod_packages_v0.1.pdf))
