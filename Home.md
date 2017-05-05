@@ -2,6 +2,10 @@
 WoT の新しい mod システムである wotmod 形式 (拡張子 .wotmod のファイル) に関する情報です。
 wotmod は WoT 0.9.17.1 CT から導入されました。
 
+## 公式情報
+wotmod の仕様に関する公式のアナウンスやそれにまつわる議論は以下のフォーラム（露）で行われています。
++ https://koreanrandom.com/forum/topic/36987-
+
 ## 公式ドキュメントの翻訳
 + [ver. 0.4](packages_doc_0.4_ja) (原文: [packages_doc_0.4.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112949))
 
