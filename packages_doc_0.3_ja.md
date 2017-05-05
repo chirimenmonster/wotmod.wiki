@@ -1,6 +1,6 @@
 # World of Tanks: Mod Packages
 
-原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.3.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112892)
+原文: https://koreanrandom.com/forum/topic/36987-/ の [packages_doc_0.3.pdf](docs/packages_doc_0.3.pdf)
 
 ### version 0.3, 2017-05-03
 
