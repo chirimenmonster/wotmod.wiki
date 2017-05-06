@@ -93,44 +93,28 @@ World of Tanks の次期アップデートでは、mod パッケージという�
     bbbb.wotmod
     aaaa.wotmod
 
-Packager specified in load_order.txt, loading the first and in the order of their location
-In this file. Then, in a standard way, all the remaining
-specified in load_order.txt.
-Conflict resolution when downloading packages
-In general, the Packager system does not allow a situation where in the res / folder inside
-Different packs are the same files. This situation is considered a conflict.
-In the event of conflict Packager, it caused entirely excluded from
-Processing, and the user is notified accordingly.
-Page 4
-Those. if Packager a.wotmod b.wotmod and contain within themselves the file
-res / scripts / entities.xml, the a.wotmod is loaded successfully, and cause b.wotmod
-Conflict and will not be loaded.
-To manage the processing of conflicts, you can use:
-1. File load_order.txt. Packages listed in this file are not considered
-Conflicting and loaded without analysis to the intersection of file names, tk.
-it is assumed that the author load_order.txt knows what he is doing and why.
-2. The value of the node <id> from meta.xml. Packager, in which <id> is the same, are considered to be different
-Versions / parts of the same mod, and conflicts between them are also not
-Are taken into account.
-If there are the same files within different packets, the conflicts between them
-resolved by load_order.txt or meta.xml, it has priority file from
-The last downloaded package. 
+`load_order.txt` で指定したパッケージは、最初にファイル中で指定した順に読み込まれます。
+その後で、通常の方法で残りのパッケージが読み込まれます。
+
+## パッケージの競合解決
 
 
-
-
-
-最初に load_order.txt で指定されたパッケージが指定された順に読み込まれ、 次に load_order.txt で指定されていないパッケージが標準の方法で読み込まれます。
 パッケージの競合の解決
 
-通常、異なる複数のファイルが res/ パッケージャ内の同じファイルに該当するという状況は許可されません。 こうした状況は競合状態とみなされます。 競合が発生すると、ユーザに競合が通知されるともに、パッケージは読み込みから完全に除外されます。
+通常、パッケージシステムは異なるパッケージの `res/` に同じ名前のファイルが存在することを許可しません。
+こうした状況は競合とみなされます。
+競合が発生すると、ユーザに競合が通知されるともに、パッケージは読み込みから完全に除外されます。
 
-つまり、res/scripts/entities.xml　が a.wotmod と b.wotmod の両方に含まれている場合、 a.wotmod が正常に読み込まれ、競合する b.wotmod は読み込まれません。
+例えば、`res/scripts/entities.xml`　が `a.wotmod` と `b.wotmod` の両方に含まれている場合、
+`a.wotmod` が正常に読み込まれ、競合する `b.wotmod` は読み込まれません。
 
-競合の処理は次の場合に制御できます:
+競合の処理は以下が可能です:
 
-    load_order.txt ファイル。このファイルで指定されているパッケージは競合とみなされず、読み込まれます。パッケージの挙動を理解した上で load_order.txt を設置したと想定しているためです。
-    meta.xml のノード <id> の値。<id> が同一の場合、同じ mod の異なるバージョンまたはパッチとみなし、競合は判定されません。
+1. ファイル `load_order.txt`。
+このファイルで指定されているパッケージは競合とみなされず、名前の衝突を検査せずに読み込まれます。
+パッケージの挙動を理解した上で `load_order.txt` を設置したと想定しているためです。
+2. `meta.xml` のノード `<id>` の値。
+`<id>` が同一の場合、同じ mod の異なるバージョンまたはパッチとみなし、競合は判定されません。
 
-
-異なるパッケージに同じ (同名の) ファイルが存在する場合には、 load_order.txt か meta.xml で競合を解決します。 その場合、優先順位が最後のパッケージからファイルが読み込まれることになります。 
+異なるパッケージに同名のファイルが存在する場合には、`load_order.txt` か `meta.xml` で競合を解決し、
+最後のパッケージからファイルが読み込まれることになります。
