@@ -67,9 +67,9 @@ World of Tanks の次期アップデートでは、mod パッケージという�
     <!-- Package version -->
     <version>0.2.8</version>
     <!-- Human readable name -->
-    <Name>Damage Panel</name>
+    <name>Damage Panel</name>
     <!-- Human readable description -->
-    <Description>New cool Damage Panel with feature1 ..... N</description>
+    <description>New cool Damage Panel with feature1 ..... N</description>
 </root>
 ```
 
