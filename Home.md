@@ -7,9 +7,9 @@ wotmod の仕様に関する公式のアナウンスやそれにまつわる議�
 + https://koreanrandom.com/forum/topic/36987-
 
 ## 公式ドキュメントの翻訳
-+ [ver. 0.4](packages_doc_0.4_ja) (原文: [packages_doc_0.4.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112949), [packages_doc_0.4_en.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=113097))
++ [World of Tanks: Mod Packages ver. 0.4](packages_doc_0.4_ja) (原文: [packages_doc_0.4.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=112949), [packages_doc_0.4_en.pdf](https://koreanrandom.com/forum/index.php?app=core&module=attach&section=attach&attach_id=113097))
 
 ### 過去のバージョン
-+ [ver. 0.3](packages_doc_0.3_ja) (原文: [packages_doc_0.3.pdf](docs/packages_doc_0.3.pdf))
-+ [ver. 0.2](packages_doc_0.2_ja) (原文: [packages_doc_0.2.pdf](docs/packages_doc_0.2.pdf), [packages_doc_0.2_en.pdf](docs/packages_doc_0.2_en.pdf))
-+ [ver. 0.1](packages_doc_0.1_ja) (原文: [mod_packages_v0.1.pdf](docs/mod_packages_v0.1.pdf))
++ [World of Tanks: Mod Packages ver. 0.3](packages_doc_0.3_ja) (原文: [packages_doc_0.3.pdf](docs/packages_doc_0.3.pdf))
++ [World of Tanks: Mod Packages ver. 0.2](packages_doc_0.2_ja) (原文: [packages_doc_0.2.pdf](docs/packages_doc_0.2.pdf), [packages_doc_0.2_en.pdf](docs/packages_doc_0.2_en.pdf))
++ [Mod Packages ver. 0.1](packages_doc_0.1_ja) (原文: [mod_packages_v0.1.pdf](docs/mod_packages_v0.1.pdf))
