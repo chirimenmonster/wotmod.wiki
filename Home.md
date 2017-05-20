@@ -1,1 +1,1 @@
-移転しました。[移転先](http://wotmod.mtm-gaming.org/mod_packages)
+移転しました。[移転先 (http://wotmod.mtm-gaming.org/mod_packages)](http://wotmod.mtm-gaming.org/mod_packages)
