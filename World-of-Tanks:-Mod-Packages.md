@@ -1,1 +1,1 @@
-このページは [packages_doc_0.2_ja](packages_doc_0.2_ja) へ移動しました。
+移転しました。[移転先 (https://wotmod.mtm-gaming.org/mod_packages/packages_doc_0.2_ja)](https://wotmod.mtm-gaming.org/mod_packages/packages_doc_0.2_ja)
