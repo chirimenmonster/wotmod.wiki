@@ -1,1 +1,1 @@
-移転しました。[移転先](/)
+移転しました。[移転先](http://wotmod.mtm-gaming.org/)
